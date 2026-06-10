@@ -1,45 +1,36 @@
-[![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/HYC1dWeQ)
-# Week 2 README Template
+# Harbor Rescue Inventory
 
-## Summary
-Write 3–6 lines explaining what the Harbor Rescue Inventory assignment does.
+A Python inventory system for a harbor rescue team. Each boat stores its supplies in a list, and helper functions inspect or update those lists. The assignment practices list indexing, slicing, searching, Big-O reasoning, and boundary-condition thinking.
 
 ## Approach
-Use bullets to explain how each function works.
 
-- `mission_snapshot`:
-- `cargo_window`:
-- `first_supply_index`:
-- `supply_report`:
-- `priority_load` (stretch):
+- `mission_snapshot`: Returns `(items[0], items[-1])` — the first and last item. Empty list returns `(None, None)`.
+- `cargo_window`: Validates bounds, then uses slicing `items[start:start+size]`. Invalid start or size returns `[]`.
+- `first_supply_index`: Linear scan from index 0, returns first match or `-1` if not found.
+- `supply_report`: Single linear scan counting matches and tracking the first index. Returns `(0, -1)` if absent.
+- `priority_load`: Creates a new list with `[urgent_item] + items` — prepending via concatenation.
 
 ## Complexity reasoning
 
 | Function | Time complexity | Why |
 |---|---|---|
-| `mission_snapshot` |  |  |
-| `cargo_window` |  |  |
-| `first_supply_index` |  |  |
-| `supply_report` |  |  |
-| `priority_load` (stretch) |  |  |
+| `mission_snapshot` | O(1) | Indexing into a list by position is constant time. |
+| `cargo_window` | O(k) | Slicing copies up to `size` elements, proportional to the slice length. |
+| `first_supply_index` | O(n) | In the worst case (target missing or at end), every element is examined once. |
+| `supply_report` | O(n) | One pass through all elements to count and track first index. |
+| `priority_load` | O(n) | `[urgent_item] + items` constructs a new list, copying all `n` existing elements. |
 
 ## Edge-case checklist
-Mark the cases you tested.
 
-- [ ] empty list
-- [ ] one-item list
-- [ ] target missing
-- [ ] repeated values
-- [ ] slice goes past end
-- [ ] size is zero
-- [ ] size is negative
-- [ ] original list unchanged in `priority_load`
+- [x] empty list
+- [x] one-item list
+- [x] target missing
+- [x] repeated values
+- [x] slice goes past end
+- [x] size is zero
+- [x] size is negative
+- [x] original list unchanged in `priority_load`
 
 ## Assistance / Sources
-List any help you used and what kind of help it gave.
 
-- Person / tool / website:
-  - Help received:
-
-- Person / tool / website:
-  - Help received:
+- **Python docs** (`list`, slicing): Reference for list concatenation and slice behavior.
